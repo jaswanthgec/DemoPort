@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Monument Extended';
+  src: url('/fonts/MonumentExtended-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Monument Extended';
+  src: url('/fonts/MonumentExtended-Ultrabold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --color-primary: 0, 174, 239;
+    --color-secondary: 147, 51, 234;
+    --color-background: 10, 10, 11;
+    --color-text: 229, 229, 229;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-background-dark text-neutral-200 font-sans overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-monument text-white leading-tight;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  p {
+    @apply leading-relaxed text-neutral-200;
+  }
+
+  a, button {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-background-dark;
+  }
+
+  .skip-to-content {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary-500 focus:text-white focus:rounded-lg;
+  }
+
+  @media (forced-colors: active) {
+    * {
+      forced-color-adjust: none;
+    }
+  }
+}
+
+@layer components {
+  .section {
+    @apply py-20 md:py-28 px-6 md:px-12 max-w-7xl mx-auto;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg 
+           transition-all duration-300 ease-out shadow-neon hover:shadow-neon-strong
+           data-[magnetic=true]:transform data-[magnetic=true]:transition-transform;
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-sm bg-white/[0.03] border border-white/10 hover:border-primary-500/30 transition-all duration-300;
+  }
+
+  .neumorphic-card {
+    @apply bg-background-light rounded-xl shadow-neumorphic-dark hover:shadow-neon
+           transition-all duration-300;
+  }
+  
+  .grid-pattern {
+    background-size: 30px 30px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 10px rgba(0, 174, 239, 0.7);
+  }
+
+  .magnetic-target {
+    @apply transition-transform duration-200 ease-out;
+  }
+}
+
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background-light;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-500/50 rounded-full hover:bg-primary-500 transition-colors;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary-700;
+}
+
+/* Hide the default cursor when custom cursor is active */
+.cursor-none {
+  cursor: none !important;
+}
+
+/* Magnetic effect transition */
+[data-magnetic="true"] {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Circuit overlay pattern */
+.circuit-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10h10v10H10zM30 10h10v10H30zM50 10h10v10H50zM70 10h10v10H70zM90 10h10v10H90zM10 30h10v10H10zM30 30h10v10H30zM50 30h10v10H50zM70 30h10v10H70zM90 30h10v10H90zM10 50h10v10H10zM30 50h10v10H30zM50 50h10v10H50zM70 50h10v10H70zM90 50h10v10H90zM10 70h10v10H10zM30 70h10v10H30zM50 70h10v10H50zM70 70h10v10H70zM90 70h10v10H90zM10 90h10v10H10zM30 90h10v10H30zM50 90h10v10H50zM70 90h10v10H70zM90 90h10v10H90z' fill='%23FFFFFF' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/* Improved focus styles for form elements */
+input:focus, textarea:focus {
+  @apply ring-2 ring-primary-500 ring-offset-2 ring-offset-background-dark outline-none;
+}
+
+/* Ensure sufficient color contrast for disabled states */
+button:disabled, input:disabled, textarea:disabled {
+  @apply opacity-70 cursor-not-allowed;
+}
+
+/* Improved link hover states */
+a:hover {
+  @apply text-primary-400 transition-colors duration-200;
+}
+
+/* Ensure text remains visible during webfont load */
+.font-monument {
+  font-display: swap;
+}
